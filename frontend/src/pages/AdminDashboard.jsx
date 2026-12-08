@@ -1,4 +1,4 @@
-
+import API_URL from "../api";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -23,7 +23,7 @@ function AdminDashboard() {
     const fetchStats = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/admin/stats",
+          `${API_URL}/admin/stats`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,

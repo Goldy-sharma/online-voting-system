@@ -1,4 +1,4 @@
-
+import API_URL from "../api";
 import { useEffect, useState } from "react";
 
 function ManageCandidates() {
@@ -20,7 +20,7 @@ function ManageCandidates() {
   const token = localStorage.getItem("token");
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/elections", {
+    fetch(`${API_URL}/elections`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((response) => response.json())
@@ -40,7 +40,7 @@ function ManageCandidates() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/candidates/election/${electionId}`,
+        `${API_URL}/candidates/election/${electionId}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -78,8 +78,8 @@ function ManageCandidates() {
 
       const response = await fetch(
         isEditing
-          ? `http://localhost:5000/api/candidates/${editingId}`
-          : "http://localhost:5000/api/candidates",
+          ? `${API_URL}/candidates/${editingId}`
+          : `${API_URL}/candidates`,
         {
           method: isEditing ? "PUT" : "POST",
           headers: {
@@ -142,7 +142,7 @@ function ManageCandidates() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/candidates/${candidateId}`,
+        `${API_URL}/candidates/${candidateId}`,
         {
           method: "DELETE",
           headers: { Authorization: `Bearer ${token}` },

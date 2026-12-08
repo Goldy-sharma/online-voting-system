@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+
+.git
+.gitignore
+
+**/.env
+.env
+
+frontend
+backend/resetAdminPassword.js
+
+**/dist
+npm-debug.log

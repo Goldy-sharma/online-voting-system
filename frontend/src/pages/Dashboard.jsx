@@ -1,4 +1,4 @@
-
+import API_URL from "../api";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -16,7 +16,7 @@ function Dashboard() {
 
     const fetchElections = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/elections", {
+        const response = await fetch(`${API_URL}/elections`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await response.json();
@@ -31,7 +31,7 @@ function Dashboard() {
     const fetchVotingHistory = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/votes/my-votes",
+          `${API_URL}/votes/my-votes`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }

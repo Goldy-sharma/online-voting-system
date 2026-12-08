@@ -1,4 +1,4 @@
-
+import API_URL from "../api";
 import { useEffect, useState } from "react";
 
 function ManageUsers() {
@@ -10,7 +10,7 @@ function ManageUsers() {
     const fetchUsers = async () => {
         try {
             const response = await fetch(
-                "http://localhost:5000/api/admin/users",
+                `${API_URL}/admin/users`,
                 {
                     headers: {
                         Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -47,7 +47,7 @@ function ManageUsers() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/admin/users/${id}`,
+                `${API_URL}/admin/users/${id}`,
                 {
                     method: "DELETE",
                     headers: {

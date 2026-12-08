@@ -549,3 +549,147 @@ and tested locally. The frontend production build succeeds.
 The next planned phase is containerization with Docker, followed by
 CI/CD using Jenkins and deployment on AWS. No production deployment is
 claimed at this stage.
+
+
+
+
+
+
+
+
+
+
+
+# Online Voting System – Docker Deployment Guide
+
+## 1. Project Overview
+
+This is a full-stack Online Voting System built using React, Node.js, Express, and PostgreSQL.
+
+The application is containerized using Docker and Docker Compose.
+
+## 2. Technology Stack
+
+- Frontend: React.js, Vite
+- Web Server: Nginx
+- Backend: Node.js, Express.js
+- Database: PostgreSQL
+- Containerization: Docker
+- Orchestration: Docker Compose
+
+## 3. Project Architecture
+
+The application consists of three Docker services:
+
+1. Frontend – React application served through Nginx.
+2. Backend – Node.js and Express REST API.
+3. Database – PostgreSQL database.
+
+Nginx forwards API requests to the backend service.
+
+## 4. Prerequisites
+
+Install the following:
+
+- Docker Desktop
+- Git
+- Node.js (for local development)
+
+Ensure Docker Desktop is running before executing Docker commands.
+
+## 5. Environment Configuration
+
+Create the required environment configuration files:
+
+- `backend/.env`
+- Root `.env`
+
+Configure the required database credentials and JWT secret.
+
+Never upload `.env` files to GitHub.
+
+## 6. Build Docker Images
+
+From the project root, execute:
+
+```bash
+docker compose build
+```
+
+## 7. Start Application
+
+Run:
+
+```bash
+docker compose up -d
+```
+
+This starts the frontend, backend, and PostgreSQL containers.
+
+## 8. Access Application
+
+Open the application in your browser:
+
+**Frontend:** http://localhost:3000
+
+**Backend:** http://localhost:5000
+
+## 9. Verify Containers
+
+Check running containers:
+
+```bash
+docker compose ps
+```
+
+View logs:
+
+```bash
+docker compose logs
+```
+
+View individual service logs:
+
+```bash
+docker compose logs frontend
+docker compose logs backend
+docker compose logs db
+```
+
+## 10. Stop Application
+
+Stop containers:
+
+```bash
+docker compose down
+```
+
+The PostgreSQL data is stored in a Docker named volume, so stopping the containers this way preserves database data.
+
+**Warning:** Avoid `docker compose down -v` unless you intentionally want to delete the database volume.
+
+## 11. Restart Application
+
+Run:
+
+```bash
+docker compose restart
+```
+
+## 12. Database Persistence
+
+PostgreSQL uses a Docker named volume called `postgres_data`.
+
+This allows database records to persist when containers are stopped and restarted.
+
+## 13. Security Notes
+
+- Never commit `.env` files.
+- Never upload database backup files.
+- Keep JWT secrets private.
+- Use strong database passwords.
+- Restrict access to production services using appropriate firewall rules.
+
+## 14. Author
+
+Online Voting System – Full Stack Development and DevOps Project.

@@ -1,4 +1,4 @@
-
+import API_URL from "../api";
 import { useEffect, useState } from "react";
 
 function Results() {
@@ -17,7 +17,7 @@ function Results() {
                 const token = localStorage.getItem("token");
 
                 const response = await fetch(
-                    "http://localhost:5000/api/elections",
+                    `${API_URL}/elections`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`,
@@ -57,7 +57,7 @@ function Results() {
             const token = localStorage.getItem("token");
 
             const response = await fetch(
-                `http://localhost:5000/api/results/${electionId}`,
+                `${API_URL}/results/${electionId}`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`,

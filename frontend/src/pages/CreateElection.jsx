@@ -1,4 +1,4 @@
-
+import API_URL from "../api";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -23,7 +23,7 @@ function CreateElection() {
   const fetchElections = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/elections",
+        `${API_URL}/elections/${electionId}`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -67,8 +67,8 @@ function CreateElection() {
 
       const response = await fetch(
         isEditing
-          ? `http://localhost:5000/api/elections/${editingId}`
-          : "http://localhost:5000/api/elections",
+          ? `${API_URL}/elections/${editingId}`
+          : `${API_URL}/elections`,
         {
           method: isEditing ? "PUT" : "POST",
           headers: {
@@ -134,7 +134,7 @@ function CreateElection() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/elections/${electionId}`,
+        `${API_URL}/elections/${electionId}`,
         {
           method: "DELETE",
           headers: { Authorization: `Bearer ${token}` },
