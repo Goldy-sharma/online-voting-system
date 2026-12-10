@@ -20,12 +20,15 @@ function CreateElection() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
+
   const fetchElections = async () => {
     try {
       const response = await fetch(
-        `${API_URL}/elections/${electionId}`,
+        `${API_URL}/elections`,
         {
-          headers: { Authorization: `Bearer ${token}` },
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         }
       );
 
@@ -37,10 +40,14 @@ function CreateElection() {
       }
 
       setElections(data.elections || []);
-    } catch {
+      setError("");
+
+    } catch (error) {
+      console.error("Fetch elections error:", error);
       setError("Unable to connect to the server.");
     }
   };
+
 
   useEffect(() => {
     fetchElections();
